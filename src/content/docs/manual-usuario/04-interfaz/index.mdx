@@ -2,4 +2,108 @@
 title: "4. Descripción de la Interfaz"
 ---
 
-Escribe el contenido de esta sección aquí.
+import ManualImage from "../../../../components/ManualImage.astro";
+
+La interfaz de LifeUp sigue los estándares del diseño **Material Design** de Android, lo que resulta en una experiencia visualmente limpia e intuitiva. La navegación entre las funciones principales de la aplicación se realiza a través de una **Barra de Navegación Inferior** que contiene cinco pestañas principales.
+
+---
+
+## 1. Barra de Navegación Inferior
+
+La barra inferior permite el acceso rápido a las cinco vistas principales de la aplicación: **Tareas**, **Estado**, **Mundo**, **Tienda** y **Yo**.
+
+### Pestaña 1: Tareas (Vista Principal)
+
+Esta es la vista predeterminada al iniciar la aplicación. Muestra la lista de tareas activas del usuario. Al abrirse por primera vez, encontrará una lista base que sirve como ejemplo para explorar la creación y gestión de tareas.
+
+<ManualImage 
+  src="/images/04-interfaz/3.png"
+  alt="Captura mostrando botones de la aplicación"
+  caption="Botones de la Pestaña tareas"
+/>
+
+**Elementos Clave en esta Pestaña:**
+
+* **1. Menú Hamburguesa (☰):** Acceso al menú lateral, donde se encuentran herramientas avanzadas y de historial (Estadísticas Detalladas, Logros, Historial de Tareas, Ajustes, etc.).
+* **2. Botón de Búsqueda (Lupa):** Permite buscar rápidamente tareas específicas.
+* **3. Botón de Listas:** Para gestionar (crear, editar u ocultar) las diferentes listas de tareas que haya creado el usuario.
+* **4. Botón de Calendario:** Permite ver las tareas en un formato de calendario.
+* **5. Opciones de Lista:** Accede a ajustes específicos para la lista actual, como ordenar (por fecha, prioridad, etc.) o plegar/desplegar secciones.
+* **6. Menú de Listas (Vertical):** Despliega una lista para seleccionar rápidamente qué conjunto de tareas desea visualizar.
+* **7. Botón de Creación (+):** Permite crear una nueva tarea.
+
+### Pestaña 2: Estado
+
+Esta vista centraliza la información sobre el progreso del usuario. Podrá consultar:
+
+<ManualImage 
+  src="/images/04-interfaz/4.png"
+  alt="Captura mostrando la pantalla estado de la aplicación"
+  caption="Elementos de la Pestaña estado"
+/>
+
+* El **Nivel en el Juego** y experiencia actual del perfil.
+* La cantidad de **Monedas** ganadas.
+* El nivel de los **Atributos** (Fuerza, Inteligencia, etc.).
+* Datos de **Pomodoro** y un apartado de **Deporte** que calcula el número de pasos dados, vinculándose con el apartado de salud de su dispositivo.
+
+### Pestaña 3: Mundo
+
+Esta sección está dedicada a las funciones sociales de la aplicación. Aquí puede explorar **tareas, equipos y creaciones** compartidas por otros usuarios, así como subir las suyas propias.
+
+:::caution
+Es necesario iniciar sesión con su cuenta para acceder y participar en las funcionalidades sociales de esta pestaña. (Esta sección no se abordará en profundidad por no ser un componente principal para el uso básico de la aplicación).
+:::
+
+### Pestaña 4: Tienda
+
+La Tienda es el motor de recompensa de la aplicación. Permite comprar recompensas virtuales o crear nuevas que se adecúen a los hábitos y metas del usuario.
+
+<ManualImage 
+  src="/images/04-interfaz/5.png"
+  alt="Captura mostrando la pantalla tienda de la aplicación"
+  caption="Elementos de la Pestaña tienda"
+/>
+
+* Su comportamiento visual y de botones es similar al de la pestaña **Tareas**, pero adaptado a la gestión de recompensas. Por ejemplo, el botón de listas le permitirá gestionar las **listas de recompensas**.
+* Incluye un botón para **añadir nuevas recompensas** personalizadas.
+
+### Pestaña 5: Yo
+
+Esta pestaña final contiene información personal y de la cuenta. En esta vista podrá:
+
+<ManualImage 
+  src="/images/04-interfaz/6.png"
+  alt="Captura mostrando la pantalla Yo de la aplicación"
+  caption="Elementos de la Pestaña Yo"
+/>
+
+* Consultar información detallada sobre su perfil, experiencia y número de tareas completadas.
+* Iniciar y cerrar sesión en la cuenta.
+* Intercambiar **Rachas de Tareas** y **Likes** recibidos de otros usuarios por puntos de experiencia (EXP).
+
+:::caution
+Las pestañas de **Mundo** y **Yo** solo estan disponibles en la versión Premium de la aplicación, en la versión Lite la pestaña de **Mundo** será reemplazada por un apartado para ver los logros y la de **Yo** por un area para las reflexiones (este apartado en su versión Premium se encuentra en el menú lateral)
+:::
+
+## 2. Arquitectura de la Tarjeta de Tareas
+
+Cada tarea en la lista principal está representada por un componente interactivo denominado **Tarjeta de Tareas**. Es fundamental comprender sus elementos para gestionar el progreso rápidamente.
+
+<ManualImage 
+  src="/images/04-interfaz/7.png"
+  alt="Captura mostrando la tarjeta de tareas y sus elementos clave"
+  caption="Elementos clave dentro de la Tarjeta de Tareas"
+/>
+
+1.  **Indicador de Repetición:** Muestra la frecuencia con la que se repite la tarea (ej., diaria, semanal) o si es una tarea única (sin repetición).
+2.  **Círculo de Completado:** Al **tocar** este círculo, la tarea se marca como completada, se otorgan las recompensas asociadas y se actualiza su progreso.
+3.  **Título y Atributos:** Contiene el **nombre** asignado a la tarea y los **íconos de los atributos** (ej., Fuerza, Inteligencia) que el usuario subirá de nivel al completar esta acción.
+4.  **Estadísticas de Recompensa:** Muestra valores de recompensa y parámetros de la tarea, tales como:
+    * Puntos de **Experiencia (EXP)** y número de **Monedas** que se ganarán.
+    * La **fecha límite** de la tarea.
+    * El **número de repeticiones** necesarias para considerarla finalizada.
+    * *(Nota: La visibilidad de estos valores depende de la configuración específica de cada tarea).*
+5.  **Notas:** Despliega un extracto de las notas o descripciones detalladas que se hayan añadido durante la creación de la tarea.
+
+Al dar clic sobre el cuerpo de la tarea, se llevara a una pestaña de detalles que permitira explorar su configuración, editarla, eliminar o rendirse con la tarea
