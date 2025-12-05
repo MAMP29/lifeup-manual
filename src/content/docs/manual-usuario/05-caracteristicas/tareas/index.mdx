@@ -2,4 +2,124 @@
 title: "5.1. Crear Tareas"
 ---
 
-Escribe el contenido de esta sección aquí.
+import ManualImage from "../../../../../components/ManualImage.astro";
+
+Para iniciar el formulario de creación, vaya a la pestaña **Tareas** y toque el botón de **Creación (+)** ubicado en la esquina inferior.
+
+De forma general, el formulario de creación de una tarea se divide en tres tarjetas principales, facilitando la configuración lógica de sus parámetros.
+
+<ManualImage 
+  src="/images/05-caracteristicas/tareas/base.png"
+  alt="Captura mostrando formulario de tareas con tres secciones"
+  caption="Formulario de creación de tareas dividido en tres tarjetas."
+/>
+
+---
+
+### 1. Tarjeta de Información Básica
+
+Esta tarjeta gestiona los elementos esenciales para identificar y contextualizar la tarea.
+
+<ManualImage 
+  src="/images/05-caracteristicas/tareas/1.png"
+  alt="Captura mostrando tarjeta de información básica de una tarea"
+  caption="Elementos de la tarjeta de información básica."
+/>
+
+* **1. Color y Lista:** Permite asignar un color de etiqueta a la tarea y seleccionar a qué lista de tareas pertenece.
+* **2. Título de la Tarea:** Campo obligatorio. Se recomienda ser **breve y directo** para una fácil identificación en la lista principal.
+* **3. Notas (Opcional):** Permite escribir recordatorios o información adicional relacionada con la tarea.
+* **4. Manejo de Subtareas:** Herramienta ideal para tareas complejas o de múltiples pasos. Al crear subtareas, tiene la opción de asignarles recompensas específicas (experiencia, monedas, recordatorios). La tarea principal solo podrá completarse una vez que todas las subtareas estén finalizadas.
+
+---
+
+### 2. Tarjeta de Recompensas
+
+En esta área se define todo lo que el usuario ganará o recibirá al completar la tarea, así como la dificultad percibida.
+
+<ManualImage 
+  src="/images/05-caracteristicas/tareas/3.png"
+  alt="Captura mostrando tarjeta de recompensas de una tarea"
+  caption="Configuración de recompensas."
+/>
+
+* **1. Importancia y Dificultad:** Se selecciona mediante una barra deslizante. Hay **cuatro niveles** disponibles para cada parámetro. Estos valores impactan directamente en el cálculo automático de la experiencia (EXP) y las monedas a recibir.
+* **2. Atributos Relacionados:** Indica qué atributos del perfil subirán de nivel. **Es obligatorio elegir al menos un atributo** para que la tarea otorgue EXP.
+    * La experiencia ganada se reparte entre los atributos seleccionados (máximo 3), mientras mas atributos menor sera la experiencia repartida cuando esta en automática.
+    * Los seis atributos base son: Fuerza, Inteligencia, Carisma, Resistencia, Vitalidad y Creatividad. Puede crear más atributos desde el icono de interrogación (?).
+* **3. Área de Recompensas Específicas:** Aquí se decide el detalle de las recompensas a recibir:
+
+    * **Monedas:** Por defecto es automática. Puede personalizarse a un valor **fijo** o a un valor **aleatorio** dentro de un rango (mínimo y máximo). El valor máximo de la recompensa está limitado a seis cifras.
+    * **Experiencia (EXP):** Por defecto es automática. Puede ser personalizada a un valor **fijo**. No admite rangos aleatorios. El valor máximo está limitado a cuatro caracteres, que puede ascender a cinco cuando uno de sus atributos alcance el nivel 10.
+    * **Artículos:** Permite seleccionar uno o más artículos de la Tienda. Puede especificar la cantidad deseada. *(Nota: Si selecciona una cantidad fija, tenga en cuenta que el stock de la Tienda podría descontarse).*
+    * **Palabras:** Una recompensa simple que despliega una frase al completar la tarea, usada generalmente con fines motivacionales.
+
+---
+
+### 3. Tarjeta de Extras
+
+La tarjeta de Extras contiene opciones adicionales que alteran el comportamiento temporal y funcional de la tarea.
+
+<ManualImage 
+  src="/images/05-caracteristicas/tareas/5.png"
+  alt="Captura mostrando tarjeta de extras de una tarea"
+  caption="Opciones avanzadas de la tarea."
+/>
+
+* **1. Opciones Varias (Reflexiones, Penalización y Fondo):**
+    * **Reflexiones:** Permite vincular apuntes, fotos o archivos a la tarea al momento de completarla, sirviendo como registro.
+    * **Penalización:** Configura la penalización por no completar o abandonar una tarea. Por defecto, aplica una penalización del 20% sobre la EXP y las Monedas asignadas. La penalización se calcula multiplicando el total de EXP/Monedas por un factor entre 0 y 5.0.
+    * **Fondo:** Elemento decorativo que reemplaza el fondo blanco de la tarjeta con la imagen elegida.
+* **2. Tiempo de Recordatorio:** Establece notificaciones para la tarea. Puede configurarse antes de empezar, antes de la fecha límite (10, 30 minutos o 1 hora) o seleccionando una fecha y hora personalizadas.
+* **3. Hora de Inicio:** Marca cuándo la tarea entrará en vigencia. Por defecto, inicia inmediatamente después de su creación. Aunque una tarea no tenga límite, la fecha de inicio impacta en la organización de la lista.
+* **4. Frecuencia de Repetición:** Define cada cuánto se repetirá la tarea. Ofrece múltiples opciones, incluyendo:
+    * **No repetir** o **Ilimitada** (siempre activa, sin importar las veces que se complete).
+    * **Ebbinghaus (Curva del Olvido):** Programa repeticiones basadas en el olvido: Hoy, 1 día después, 2, 4, 7, 15 y 30 días después. *Ideal para tareas de estudio o memorización.*
+    * Opciones personalizadas: Cada día, cada dos días, días específicos de la semana, cada semana, mes o año.
+* **5. Fecha Límite:** Establece el plazo de la tarea. Puede seleccionar opciones preestablecidas (Hoy [termina 23:59], Mañana, Fin de Semana) o una fecha personalizada.
+    :::caution
+    **Tareas Recurrentes (Ilimitadas):** Si una tarea con frecuencia de repetición **Ilimitada** no tiene Fecha Límite, **no se retrasará** y se repetirá automáticamente. Debe completarla manualmente u ordenarla para avanzar al siguiente ciclo de repetición.
+    :::
+* **6. Condición de Fin de Repetición:** Opciones especiales para tareas con repetición indefinida. Permite detener la recurrencia mediante:
+    * **Número de Finalizaciones:** La tarea hará un número de ciclos determinado (ej., 8 ciclos).
+    * **Fecha Límite:** La repetición terminará en una fecha específica.
+    * Al finalizar la condición, se puede elegir si la tarea pasa al **Historial** o si se **congela** y permanece en la lista.
+* **7. Tipos de Tareas Adicionales:** Opciones que añaden comportamientos especiales a la tarea:
+    * **Tarea de Recuento:** Indica el número de veces que se debe hacer una tarea antes de que cuente como completada (ej., "Tomar agua 7 veces al día"). Funciona a nivel de la tarea en curso, no a nivel de ciclos.
+    * **Tarea Negativa (Función Experimental):** Tarea asociada a un mal hábito. Se ejecuta como **abandono** por defecto, aplicando la penalización configurada. El coeficiente de penalización es 1, por lo que el valor de EXP y Monedas se aplica como castigo final.
+    * **Tarea de API:** Diseñada para procesos automatizados. Solo admite la finalización a través de una llamada API externa.
+
+
+## Guías en Video: Configuración Avanzada
+
+Para ilustrar las interacciones complejas y la configuración de las funciones avanzadas, a continuación, encontrará una serie de videos paso a paso:
+
+### Video 1: Cómo Crear y Usar Subtareas (Checklist Avanzado)
+
+Este video demuestra el flujo de trabajo para desglosar una tarea principal en subtareas, la asignación de recompensas y cómo la tarea principal se completa al finalizar la lista de verificación.
+
+[video]
+
+### Video 2: La Tarea del Hábito: Repetición Ilimitada y Penalización
+
+Una guía sobre cómo configurar tareas para hábitos recurrentes. Se explica el uso de la **Frecuencia Ilimitada** y se detalla el impacto y cálculo del **Coeficiente de Penalización** al abandonar un mal hábito.
+
+[video]
+
+### Video 3: Estudio Inteligente: Aplicando la Curva del Olvido
+
+Tutorial enfocado en las opciones de repetición avanzada. Muestra la configuración de la **Frecuencia Ebbinghaus** (Curva del Olvido) para espaciar recordatorios de estudio y cómo usar la **Condición de Fin de Repetición**.
+
+[video]
+
+### Video 4: Recompensa Variable y Vinculación de Atributos
+
+Muestra la configuración de **Recompensas Aleatorias** (rangos de monedas) y cómo la **Experiencia** de la tarea se distribuye de manera efectiva al seleccionar múltiples **Atributos Relacionados**.
+
+[video]
+
+### Video 5: La Tarea del Contador: Recuento y Fecha Límite
+
+Aclara la diferencia entre **Tarea de Recuento** y ciclos de repetición. El video demuestra cómo configurar una tarea para ser completada varias veces en un mismo día y cómo funciona la **Fecha Límite** para estas tareas diarias.
+
+[video]
