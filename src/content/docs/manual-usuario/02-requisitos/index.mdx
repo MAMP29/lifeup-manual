@@ -2,6 +2,31 @@
 title: "2. Requisitos del Sistema"
 ---
 
-LifeUp es una aplicación desarrollada para dispositivos android, por lo que sera necesario que cuente con un dispositvo celular con Android 5.0 Lollipop en adelante para instalar la version premium, a su vez, un total de CANTIDAD megabytes de almacenamiento.
+Esta sección detalla los requerimientos mínimos del sistema operativo y los permisos necesarios para el correcto funcionamiento de LifeUp.
 
-Para instalar la version Lite necesitara un dispositivo celular con Android 6.0 Marshmallow. Y un total de CANTIDAD de megabytes de almacenamiento.
+### 1. Requisitos del Sistema
+
+| Versión de la Aplicación | Requisito Mínimo de Android | Espacio de Almacenamiento (Aprox.) |
+| :--- | :--- | :--- |
+| **LifeUp (Premium)** | Android 5.0 (Lollipop) | 8.5 MB |
+| **LifeUp Lite** | Android 6.0 (Marshmallow) | 12 MB |
+
+> **Nota sobre la Conexión:** La conexión a Internet solo es necesaria para el uso del módulo **"Mundo"** (funciones multijugador y sociales), la sincronización con servicios en la nube (Dropbox/WebDAV) y la verificación inicial de la licencia. El resto de las funciones son accesibles sin conexión a red.
+
+### 2. Permisos Solicitados
+
+La aplicación solicita permisos de acceso solo cuando la funcionalidad correspondiente es activada por el usuario. LifeUp garantiza que **no leerá ningún archivo o dato que no haya sido autorizado directamente por usted**.
+
+* **Almacenamiento:**
+    * La aplicación **no solicita permisos de lectura general** del espacio de almacenamiento.
+    * Para adjuntar imágenes, el sistema invoca el marco de almacenamiento de archivos del dispositivo, autorizando a LifeUp únicamente a acceder al **archivo individual** que usted selecciona, sin tener acceso a otros archivos del sistema.
+
+* **Cámara:**
+    * Se requiere permiso de acceso a la cámara para que el usuario pueda tomar fotos y usarlas como adjuntos, avatares o en otras funciones relacionadas con imágenes.
+    * La aplicación solo accederá a la cámara **después de que el usuario conceda explícitamente el permiso**.
+
+* **Red (Acceso a Internet):**
+    * Este permiso es esencial para acceder al módulo **"Mundo"**, la sincronización de datos opcional (Dropbox/WebDAV) y el proceso de inicio de sesión/autorización.
+
+* **Calendario:**
+    * La aplicación proporciona una función para escribir eventos y recordatorios de tareas directamente en la
