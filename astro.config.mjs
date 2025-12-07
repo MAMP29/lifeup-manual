@@ -6,8 +6,14 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'Manual de Usuario LifeUp', // Título principal de tu documentación
+			title: 'Manual de Usuario LifeUp', // Título principal de la documentación
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			locales: {
+				root: {
+				label: 'Español',
+				lang: 'es',
+				},
+			},
             // La URL de tu página principal (index.mdx en la raíz de content/docs)
             // se maneja automáticamente y no necesita ser incluida aquí.
 			
@@ -25,7 +31,6 @@ export default defineConfig({
 					collapsed: false,
 					items: [
 					{ label: '5.1. Tareas', link: '/manual-usuario/05-caracteristicas/tareas/' },
-					{ label: '5.2. Recompensas', link: '/manual-usuario/05-caracteristicas/recompensas/' },
 					],
 				},
 
